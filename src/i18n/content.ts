@@ -222,6 +222,39 @@ export const content: Record<Locale, Content> = {
           },
           stack: [".NET 10", "ASP.NET Core", "EF Core", "PostgreSQL", "Workers AI", "Supabase", "React", "TypeScript", "Stripe Connect", "Docker", "Cloudflare Pages", "GitHub Actions"],
         },
+        {
+          name: "PadelWhen",
+          summary:
+            "Group scheduling for padel players: the organiser shares one link, friends mark when they’re free, and the app proposes times that suit enough players, each linked to a pre-filtered court search on Padel Now.",
+          status: "Live, built and run by me since 2026",
+          url: "https://padelwhen.click/en/",
+          urlLabel: "Open padelwhen.click",
+          image: {
+            src: "/projects/padelwhen-en.webp",
+            alt: "PadelWhen home page: “Plan a padel game with friends” next to a poll creator with city and date range choices.",
+            width: 1800,
+            height: 1025,
+          },
+          features: {
+            heading: "What it does",
+            items: [
+              "Polls for Warsaw, Kraków, Poznań, Tricity and Katowice; participants answer without an account.",
+              "Proposed times that suit at least N players, with deep links to Padel Now pre-set to the city, date, duration, court type and chosen clubs.",
+              "Club directory, area pages and guides, server-rendered in Polish, English and Ukrainian.",
+              "Free, Plus and Pro plans for organisers, paid by card as Stripe subscriptions.",
+            ],
+          },
+          engineering: {
+            heading: "Under the hood",
+            items: [
+              "A single Cloudflare Worker serves the API, SEO pages with hreflang and sitemap, and static assets; Cloudflare D1 (EU jurisdiction) for storage.",
+              "Plan limits enforced server-side: monthly poll quota per account or device, per-IP ceiling for anonymous use, atomic participant cap.",
+              "Email and password or Google sign-in, peppered password hashes, HttpOnly sessions; Stripe Checkout, Customer Portal and webhooks; Resend for email.",
+              "Daily cron removes expired polls and prunes rate-limit counters.",
+            ],
+          },
+          stack: ["Cloudflare Workers", "D1", "JavaScript", "Stripe", "Resend", "Google OAuth"],
+        },
       ],
     },
     skills: { heading: "Skills", groups: SKILLS_EN },
@@ -376,6 +409,39 @@ export const content: Record<Locale, Content> = {
             ],
           },
           stack: [".NET 10", "ASP.NET Core", "EF Core", "PostgreSQL", "Workers AI", "Supabase", "React", "TypeScript", "Stripe Connect", "Docker", "Cloudflare Pages", "GitHub Actions"],
+        },
+        {
+          name: "PadelWhen",
+          summary:
+            "Umawianie się na padla w grupie: organizator wysyła jeden link, znajomi zaznaczają, kiedy mogą grać, a aplikacja proponuje terminy pasujące odpowiedniej liczbie osób, każdy z linkiem do wyszukiwarki kortów Padel Now z ustawionymi filtrami.",
+          status: "Działa na produkcji, rozwijam go od 2026 roku",
+          url: "https://padelwhen.click/",
+          urlLabel: "Otwórz padelwhen.click",
+          image: {
+            src: "/projects/padelwhen-pl.webp",
+            alt: "Strona główna PadelWhen: „Umów się na padla ze znajomymi” obok kreatora ankiety z wyborem miasta i terminów.",
+            width: 1800,
+            height: 1025,
+          },
+          features: {
+            heading: "Co robi",
+            items: [
+              "Ankiety dla Warszawy, Krakowa, Poznania, Trójmiasta i Katowic; uczestnicy odpowiadają bez zakładania konta.",
+              "Proponowane terminy pasujące co najmniej N graczom, z linkami do Padel Now z ustawionym miastem, datą, czasem gry, typem kortu i wybranymi klubami.",
+              "Katalog klubów, strony dzielnic i poradniki renderowane po stronie serwera po polsku, angielsku i ukraińsku.",
+              "Plany Darmowy, Plus i Pro dla organizatorów, opłacane kartą jako subskrypcje Stripe.",
+            ],
+          },
+          engineering: {
+            heading: "Pod maską",
+            items: [
+              "Jeden Cloudflare Worker obsługuje API, strony SEO z hreflang i sitemapą oraz pliki statyczne; dane w Cloudflare D1 (jurysdykcja UE).",
+              "Limity planów egzekwowane na serwerze: miesięczny limit ankiet na konto lub urządzenie, limit na IP dla anonimowych użytkowników, atomowy limit uczestników.",
+              "Logowanie e-mailem i hasłem lub przez Google, hasła hashowane z pepperem, sesje w ciasteczkach HttpOnly; Stripe Checkout, Customer Portal i webhooki; e-maile przez Resend.",
+              "Codzienny cron usuwa wygasłe ankiety i czyści liczniki rate limitingu.",
+            ],
+          },
+          stack: ["Cloudflare Workers", "D1", "JavaScript", "Stripe", "Resend", "Google OAuth"],
         },
       ],
     },
